@@ -12,75 +12,78 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="img/logo.svg" alt="" width="32" height="32">tellgis</a>
+<header><div class="wrap"><a class="brand" href="./"><img src="img/tellgis.webp" alt="tellgis" width="165" height="48"></a>
 <nav aria-label="Site"><a href="#wrong">Spot the wrong map</a><a href="#ask-for">What to ask</a><a href="#install">Install</a><a href="https://github.com/abdelaalimouid/tellgis">GitHub</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
   <div class="pitch">
-    <h1>Ask for the map. Get one you can trust.</h1>
+    <h1>Ask for the map.<br>Get one you can trust.</h1>
     <p class="lead">Say what you need in plain words. An AI agent does the work in QGIS, and tellgis checks it for the mistakes that never show an error.</p>
-    <div class="row"><a class="btn" href="#install">Install it</a><a class="btn quiet" href="https://github.com/abdelaalimouid/tellgis">See the code</a></div>
-    <h2 id="pick">Pick a request</h2>
-    <ul class="asks" id="asks" aria-labelledby="pick"><li>How much of the Ifrane park is forest?</li></ul>
-    <p class="small">Real results from the Middle Atlas, Morocco, made with tellgis's own recipes and checks.</p>
+    <div class="go"><a class="btn" href="#install">Install tellgis</a><span>Free and open source</span></div>
   </div>
-  <figure class="answer">
-    <p class="result" id="result" role="status">29,959 ha, 50 % of the park.</p>
-    <img id="map" src="img/ask/forest.webp" width="1080" height="1260" alt="The map for: How much of the Ifrane park is forest?">
-    <figcaption>
-      <ul class="legend" id="legend"></ul>
-      <ul class="said" id="said"></ul>
-      <p class="small" id="where">Forests and park limits from OpenStreetMap</p>
-    </figcaption>
+  <figure class="land">
+    <div class="isle" id="isle">
+      <img class="shore" src="img/shore.svg" alt="">
+      <img class="on" src="img/ask/forest.webp" width="1000" height="1426" alt="Map of the forest in the Ifrane park">
+      <img src="img/ask/vegetation.webp" width="1000" height="1426" alt="" loading="lazy">
+      <img src="img/ask/squares.webp" width="1000" height="1426" alt="" loading="lazy">
+      <figcaption class="name">Ifrane<br>National Park,<br>Morocco</figcaption>
+    </div>
+    <div class="bar" aria-hidden="true"><span>10 km</span></div>
   </figure>
+  <div class="talk"><ol id="asks"><li><span class="ask is">How much of the Ifrane park is forest?</span><div class="answer"><p class="name">29,959 ha, 50 % of the park.</p></div></li></ol></div>
 </div></div>
 
-<div class="spot" id="wrong"><div class="wrap">
-  <div class="say">
-    <p class="count" id="count">Scene 1 of 5</p>
-    <h2 class="big" id="title">One of these maps shows towns that don't exist.</h2>
-    <p class="ask" id="ask"></p>
+<div class="game dark" id="wrong"><div class="wrap">
+  <div class="brief">
+    <div><p class="count" id="count">Scene 1 of 5</p>
+    <h2 id="title">One of these maps shows towns that don't exist.</h2></div>
+    <div><p id="ask"></p>
     <div class="reveal" id="reveal" role="status" hidden></div>
-    <noscript><p class="ask">The maps need JavaScript. The <a href="rules.html">list of mistakes</a> doesn't.</p></noscript>
+    <noscript><p>The maps need JavaScript. The <a href="rules.html">list of mistakes</a> doesn't.</p></noscript></div>
   </div>
-  <div class="see">
+  <div class="board">
     <div class="maps" id="maps"></div>
     <div class="scale" id="scale" aria-hidden="true"></div>
   </div>
 </div></div>
 
-<section id="ask-for"><div class="wrap side">
-  <div><h2>What to ask, and what gets checked</h2>
-  <p>Every job ends with a check for the mistake people usually make there. If the result would be wrong, the agent stops and says why.</p>
-  <p>Any other QGIS tool works too, with the general checks. <a href="rules.html">Read all the mistakes it knows</a>.</p></div>
-  <table class="jobs">
-      <tr><th>You ask</th><th>It checks for</th></tr>
-      <tr><td>Put this Excel file on a map</td><td>Swapped or missing coordinates</td></tr>
-      <tr><td>Add the population figures to the communes</td><td>Codes that lost their leading zero, repeated rows</td></tr>
-      <tr><td>Everything within 500 m of the river</td><td>Distances measured in degrees or in Web Mercator</td></tr>
-      <tr><td>How much of each land use is in each zone?</td><td>Parts that don't add up to the whole</td></tr>
-      <tr><td>How many wells per commune?</td><td>Points lost outside the zones</td></tr>
-      <tr><td>How far is each school from a road?</td><td>Layers that don't cover the same place</td></tr>
-      <tr><td>Make a slope map</td><td>An elevation model in degrees</td></tr>
-      <tr><td>Draw the watershed of this point</td><td>A basin cut by the edge of the data</td></tr>
-      <tr><td>Average rainfall per zone</td><td>Zones with too few pixels, missing data</td></tr>
-      <tr><td>Put these layers in the same system</td><td>Classes blended into false ones</td></tr>
-      <tr><td>Colour the communes by density</td><td>A raw total shown as a shade, classes nobody can tell apart</td></tr>
-      <tr><td>Make a map I can print</td><td>A missing north arrow, an empty page</td></tr>
-      <tr><td>One map per commune</td><td>Missing pages</td></tr>
-      <tr><td>Vegetation, water or burn scars from Sentinel-2 or Landsat</td><td>Wrong formula, wrong bands, clouds averaged in</td></tr>
-  </table>
+<section class="relief"><div class="wrap">
+  <h2>Hills, rivers and distances too</h2>
+  <div class="trio" id="trio"></div>
 </div></section>
 
-<section class="pale"><div class="wrap film">
-  <img src="img/demo.gif" width="800" height="450" loading="lazy" alt="Demo: a plain request for a vegetation map around Azrou, the plan, the downloaded image, the classes and their areas, the checks and the finished map.">
+<section class="key" id="ask-for"><div class="wrap">
+  <div class="top"><h2>What to ask, and what gets checked</h2>
+  <div><p>Every job ends with a check for the mistake people usually make there. If the result would be wrong, the agent stops and says why.</p>
+  <p>Any other QGIS tool works too, with the general checks. <a href="rules.html">Read all the mistakes it knows</a>.</p></div></div>
+  <ul>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 11h26v28H9zM9 20h26M9 30h26M22 11v28"/><g stroke="none" fill="#b8321d"><circle cx="48" cy="15" r="3.4"/><circle cx="62" cy="24" r="3.4"/><circle cx="51" cy="37" r="3.4"/></g></svg><div><b>Put this Excel file on a map</b>Swapped or missing coordinates</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 14 28 7l19 6 17-4 4 20-9 13-22-3-19 5-11-12z" fill="#e9d9a6"/><path d="M36 9.5 34 40"/><g stroke="none" fill="#15313d" font-family="Alegreya Sans,sans-serif" font-size="15" font-weight="700" text-anchor="middle"><text x="22" y="29">07</text><text x="50" y="29">08</text></g></svg><div><b>Add the population figures to the communes</b>Codes that lost their leading zero, repeated rows</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-2 36C14 34 16 16 34 18s20 18 44 2" stroke="#e7c27d" stroke-width="19"/><path d="M-2 36C14 34 16 16 34 18s20 18 44 2" stroke="#2a78b8" stroke-width="2.6"/></svg><div><b>Everything within 500 m of the river</b>Distances measured in degrees or in Web Mercator</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 14 28 7l19 6 17-4 4 20-9 13-22-3-19 5-11-12z" fill="#e9d9a6"/><path d="M36 9.5 47 13l17-4 4 20-9 13-22-3z" fill="#9cc58a"/><path d="M7 27l26-6" /></svg><div><b>How much of each land use is in each zone?</b>Parts that don't add up to the whole</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 14 28 7l19 6 17-4 4 20-9 13-22-3-19 5-11-12z" fill="#e9d9a6"/><g fill="#2a78b8" stroke="none"><circle cx="22" cy="20" r="3.2"/><circle cx="33" cy="29" r="3.2"/><circle cx="47" cy="21" r="3.2"/><circle cx="55" cy="32" r="3.2"/></g></svg><div><b>How many wells per commune?</b>Points lost outside the zones</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-2 41 78 17" stroke-width="7"/><path d="M-2 41 78 17" stroke="#f4f0df" stroke-width="3.6"/><path d="M26 11l5.6 18.5" stroke-dasharray="3 4"/><path d="M20 5h12v9H20z" fill="#15313d"/></svg><div><b>How far is each school from a road?</b>Layers that don't cover the same place</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><g stroke="#a5653a" stroke-width="1.5"><path d="M31 25c0-5 6-7 11-6s8 4 6 8-8 5-12 4-5-3-5-6z"/><path d="M25 25c0-9 9-12 18-11s14 6 11 13-12 8-19 7-10-4-10-9z"/><path d="M18 25C18 12 31 8 44 9s20 9 16 19-17 11-26 10-16-5-16-13z"/><path d="M10 25C10 7 30 2 46 4s26 12 20 26-22 14-33 13S10 37 10 25z"/></g></svg><div><b>Make a slope map</b>An elevation model in degrees</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M38 46C22 40 14 27 20 14S46 2 57 12s2 28-19 34z" fill="#bcdcec" stroke-dasharray="5 3.5"/><path d="M38 46c0-9-1-12-2-18s-4-9-7-13m7 13c5-4 9-8 12-15M37 35c6-2 10-5 13-10" stroke="#2a78b8" stroke-width="2.2"/></svg><div><b>Draw the watershed of this point</b>A basin cut by the edge of the data</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 14 28 7l19 6 17-4 4 20-9 13-22-3-19 5-11-12z" fill="#bcdcec"/><path d="M22 16l-4 10m15-8-4 10m15-11-4 10m15-8-4 10M28 30l-3 7m17-6-3 7" stroke="#2a78b8" stroke-width="2.2"/></svg><div><b>Average rainfall per zone</b>Zones with too few pixels, missing data</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M0 12.500h76M0 25h76M0 37.500h76M19 0v50M38 0v50M57 0v50" stroke="#9fb4bb"/><g stroke="#b8321d"><path d="M-2 18Q38 2 78 18M-2 34Q38 18 78 34M-2 50Q38 34 78 50M12-2Q18 26 8 52M38-2v54M64-2q-6 28 4 54"/></g></svg><div><b>Put these layers in the same system</b>Classes blended into false ones</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 11h16v28H7z" fill="#fbe3b5"/><path d="M23 11h15v28H23z" fill="#eeb567"/><path d="M38 11h15v28H38z" fill="#d2713a"/><path d="M53 11h16v28H53z" fill="#8a2f23"/></svg><div><b>Colour the communes by density</b>A raw total shown as a shade, classes nobody can tell apart</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 6 11 33l9-6 9 6z"/><path d="M20 6v21l-9 6z" fill="#15313d"/><path d="M38 33h30v5H38z"/><path d="M38 33h10v5H38zM58 33h10v5H58z" fill="#15313d"/></svg><div><b>Make a map I can print</b>A missing north arrow, an empty page</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><g fill="#fff"><path d="M31 5h28v31H31z"/><path d="M24 10h28v31H24z"/><path d="M17 15h28v31H17z"/></g><path d="M23 24l7-4 9 3 1 9-7 6-9-3z" fill="#9cc58a"/></svg><div><b>One map per commune</b>Missing pages</div></li>
+    <li><svg viewBox="0 0 76 50" aria-hidden="true" fill="none" stroke="#15313d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><g stroke="#f4f0df" stroke-width="1"><path d="M0.0 0.0h12.670v12.500H0.0z" fill="#c9a26b"/><path d="M12.7 0.0h12.670v12.500H12.7z" fill="#e9d9a6"/><path d="M25.3 0.0h12.670v12.500H25.3z" fill="#e9d9a6"/><path d="M38.0 0.0h12.670v12.500H38.0z" fill="#bcd67c"/><path d="M50.7 0.0h12.670v12.500H50.7z" fill="#14613a"/><path d="M63.4 0.0h12.670v12.500H63.4z" fill="#14613a"/><path d="M0.0 12.5h12.670v12.500H0.0z" fill="#c9a26b"/><path d="M12.7 12.5h12.670v12.500H12.7z" fill="#e9d9a6"/><path d="M25.3 12.5h12.670v12.500H25.3z" fill="#bcd67c"/><path d="M38.0 12.5h12.670v12.500H38.0z" fill="#bcd67c"/><path d="M50.7 12.5h12.670v12.500H50.7z" fill="#14613a"/><path d="M63.4 12.5h12.670v12.500H63.4z" fill="#14613a"/><path d="M0.0 25.0h12.670v12.500H0.0z" fill="#c9a26b"/><path d="M12.7 25.0h12.670v12.500H12.7z" fill="#c9a26b"/><path d="M25.3 25.0h12.670v12.500H25.3z" fill="#e9d9a6"/><path d="M38.0 25.0h12.670v12.500H38.0z" fill="#bcd67c"/><path d="M50.7 25.0h12.670v12.500H50.7z" fill="#bcd67c"/><path d="M63.4 25.0h12.670v12.500H63.4z" fill="#5fa64a"/><path d="M0.0 37.5h12.670v12.500H0.0z" fill="#5fa64a"/><path d="M12.7 37.5h12.670v12.500H12.7z" fill="#5fa64a"/><path d="M25.3 37.5h12.670v12.500H25.3z" fill="#c9a26b"/><path d="M38.0 37.5h12.670v12.500H38.0z" fill="#e9d9a6"/><path d="M50.7 37.5h12.670v12.500H50.7z" fill="#e9d9a6"/><path d="M63.4 37.5h12.670v12.500H63.4z" fill="#bcd67c"/></g></svg><div><b>Vegetation, water or burn scars from Sentinel-2 or Landsat</b>Wrong formula, wrong bands, clouds averaged in</div></li>
+  </ul>
+</div></section>
+
+<section><div class="wrap steps">
+  <img src="img/printed_map.webp" width="909" height="1286" loading="lazy" alt="A finished map of vegetation around Azrou, Morocco, with its coordinates, legend, areas, scale bar, north arrow and sources.">
   <div>
-    <h2>You stay in charge</h2>
+    <h2>You get a map you can hand in, and you stay in charge</h2>
     <p>It shows you a plan and waits for your approval before a long job. Each step is a numbered script built on QGIS's own tools, with the menu path beside it, so you can redo it by hand or on another area.</p>
     <p>At the end the project opens in QGIS, with a short report: the data, the steps, the results, the checks and the limits.</p>
     <h3>What stays yours</h3>
@@ -88,7 +91,7 @@
   </div>
 </div></section>
 
-<section id="install"><div class="wrap">
+<section class="set dark" id="install"><div class="wrap">
   <h2>Install</h2>
   <div class="two">
     <div>
@@ -99,7 +102,7 @@
 <pre data-copy><code>/plugin install tellgis@tellgis</code></pre>
       <p>Without either, <a href="https://github.com/abdelaalimouid/tellgis/releases/latest/download/tellgis.zip">download the zip</a> and unzip it into your agent's skills folder.</p>
       <p>Then open your project folder and ask:</p>
-      <blockquote>Put wells.csv on a map with the communes, and tell me how many wells each one has.</blockquote>
+      <span class="ask is">Put wells.csv on a map with the communes, and tell me how many wells each one has.</span>
     </div>
     <div>
       <h3>Only checking satellite images?</h3>

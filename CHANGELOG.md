@@ -9,6 +9,7 @@ All notable changes to this project are listed here. Versions follow [semantic v
 
 ### Changed
 - A new README: the logo, six real maps with the request behind each, and one mistake shown on two maps.
+- A new website, drawn like an old sea chart: the Ifrane park is an island, and its map changes with the question you pick.
 - The README and the website give the short install command, `pip install tellgis`.
 
 ## [2.1.0] - 2026-12-26
