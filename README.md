@@ -1,16 +1,44 @@
-# tellgis
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/logo-dark.png"><img src="docs/readme/logo-light.png" alt="tellgis" width="330"></picture></p>
 
-[![tests](https://github.com/abdelaalimouid/tellgis/actions/workflows/tests.yml/badge.svg)](https://github.com/abdelaalimouid/tellgis/actions/workflows/tests.yml)
-[![release](https://img.shields.io/github/v/release/abdelaalimouid/tellgis)](https://github.com/abdelaalimouid/tellgis/releases/latest)
-[![licence](https://img.shields.io/github/license/abdelaalimouid/tellgis)](LICENSE)
+<p align="center"><b>Ask for the map. Get one you can trust.</b><br>
+An open source skill that lets AI agents do your QGIS work,<br>and checks the result for the mistakes that never show an error.</p>
 
-**Ask for the map. Get one you can trust.**
+<p align="center">
+<a href="https://github.com/abdelaalimouid/tellgis/actions/workflows/tests.yml"><img src="https://github.com/abdelaalimouid/tellgis/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+<a href="https://github.com/abdelaalimouid/tellgis/releases/latest"><img src="https://img.shields.io/github/v/release/abdelaalimouid/tellgis" alt="latest release"></a>
+<a href="https://pypi.org/project/tellgis/"><img src="https://img.shields.io/pypi/v/tellgis" alt="version on PyPI"></a>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/abdelaalimouid/tellgis" alt="MIT licence"></a>
+</p>
 
-tellgis lets an AI agent do your QGIS work. You say what you need in plain words. It proposes the steps, runs them with QGIS's own tools, and checks the result for the mistakes that never show an error.
+<p align="center"><a href="https://abdelaalimouid.github.io/tellgis/">Website</a> &nbsp;&nbsp; <a href="#install">Install</a> &nbsp;&nbsp; <a href="#what-it-checks">What it checks</a> &nbsp;&nbsp; <a href="https://github.com/abdelaalimouid/tellgis/discussions">Ask a question</a> &nbsp;&nbsp; <a href="CONTRIBUTING.md">Contribute</a></p>
 
-[![Two land cover maps of the same shore, marked A and B. Map A is speckled with red built-up land that map B does not have.](docs/social-preview.png)](https://abdelaalimouid.github.io/tellgis/#wrong)
+## You ask, you get the map
 
-Map A has 284 ha of built-up land. The real figure is 4 ha. The only difference is one setting, chosen when the data was put in another coordinate system. QGIS gives no warning. **[See how, and try four more](https://abdelaalimouid.github.io/tellgis/#wrong).**
+<table>
+<tr>
+<td width="33%" valign="top"><img src="docs/readme/forest.webp" alt="Map made from the request: How much of the Ifrane park is forest?" width="100%"><br><b>How much of the Ifrane park is forest?</b><br>29,959 ha, 50 % of the park.</td>
+<td width="33%" valign="top"><img src="docs/readme/vegetation.webp" alt="Map made from the request: Map the vegetation of the park in five classes." width="100%"><br><b>Map the vegetation of the park in five classes.</b><br>Dense vegetation covers 23,602 ha.</td>
+<td width="33%" valign="top"><img src="docs/readme/squares.webp" alt="Map made from the request: Average it for each 4 km square." width="100%"><br><b>Average it for each 4 km square.</b><br>56 squares, with a vegetation index from 0.25 to 0.64.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="docs/readme/slope.webp" alt="Map made from the request: Make a slope map of the hills near Azrou." width="100%"><br><b>Make a slope map of the hills near Azrou.</b><br>21 % of the land is steeper than 20 degrees.</td>
+<td width="33%" valign="top"><img src="docs/readme/watershed.webp" alt="Map made from the request: Draw the watershed of this stream." width="100%"><br><b>Draw the watershed of this stream.</b><br>123.7 km² drain to that point.</td>
+<td width="33%" valign="top"><img src="docs/readme/near.webp" alt="Map made from the request: Show everything within 500 m of a stream." width="100%"><br><b>Show everything within 500 m of a stream.</b><br>78,840 ha lie within 500 m of a stream.</td>
+</tr>
+</table>
+
+Six real requests, on real data from the Middle Atlas in Morocco.
+
+## It also finds what you can't see
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/towns_wrong.webp" alt="Land cover map speckled with red built-up land" width="100%"><br><b>284 ha of towns</b> (in red)<br>One wrong setting. QGIS gives no warning.</td>
+<td width="50%" valign="top"><img src="docs/readme/towns_right.webp" alt="The same land cover map with almost no built-up land" width="100%"><br><b>4 ha of towns</b><br>The same data, with the right setting.</td>
+</tr>
+</table>
+
+The only difference is one choice, made when the data was put in another coordinate system. tellgis knows [40 mistakes like this one](docs/RULES.md). **[Can you spot four more?](https://abdelaalimouid.github.io/tellgis/#wrong)**
 
 ## Install
 
@@ -52,9 +80,12 @@ If you installed it by hand, delete the old `qgis-agent` folder from your skills
 
 </details>
 
-## What to ask
+## What it checks
 
 Each job ends with a check for the mistake people usually make there. If the result would be wrong, the agent stops and says why.
+
+<details>
+<summary>The everyday jobs, and what each one is checked for</summary>
 
 | You ask | It checks for |
 |---|---|
@@ -72,6 +103,8 @@ Each job ends with a check for the mistake people usually make there. If the res
 | Make a map I can print | a missing north arrow, an empty page |
 | One map per commune | missing pages |
 | Vegetation, water or burn scars from Sentinel-2 or Landsat | wrong formula, wrong bands, clouds averaged in |
+
+</details>
 
 Any other QGIS tool works too, with the general checks. The [40 mistakes it knows](docs/RULES.md) each say what happens, what it does to a map, and how to fix it.
 
@@ -119,9 +152,15 @@ tellgis check my_folder
 
 It gives the formula that turns the values into reflectance, what to mask, and how far off the vegetation, water, moisture and burn indices would be without it. `--area zone.geojson` measures inside your study area, `--json` is for scripts, `tellgis.check("my_folder")` gives the same report in Python, and the exit code is 1 when nothing should be computed yet.
 
-## Add the mistake that got you
+## Take part
 
-A check starts as a real case: a map that looked fine and wasn't. If one got past you, [tell us about it](https://github.com/abdelaalimouid/tellgis/issues/new/choose), even without code. [CONTRIBUTING.md](CONTRIBUTING.md) shows how a case becomes a check, the [roadmap](ROADMAP.md) shows what comes next, and [docs/TESTING.md](docs/TESTING.md) shows how everything is tested and what went wrong along the way.
+A check starts as a real case: a map that looked fine and wasn't.
+
+- **A mistake got past you?** [Tell us about it](https://github.com/abdelaalimouid/tellgis/issues/new/choose), even without code.
+- **You want to write a check?** [CONTRIBUTING.md](CONTRIBUTING.md) shows how a case becomes one, and [docs/TESTING.md](docs/TESTING.md) how everything is tested.
+- **You want to know what comes next?** Read the [roadmap](ROADMAP.md).
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdelaalimouid/tellgis/stars/stars-dark.svg"><img src="https://raw.githubusercontent.com/abdelaalimouid/tellgis/stars/stars-light.svg" alt="Stars on tellgis over time" width="100%"></picture>
 
 ## Cite
 

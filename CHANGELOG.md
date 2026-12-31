@@ -4,7 +4,11 @@ All notable changes to this project are listed here. Versions follow [semantic v
 
 ## [Unreleased]
 
+### Added
+- A [security page](SECURITY.md): how to report a problem, and what tellgis does on your computer.
+
 ### Changed
+- A new README: the logo, six real maps with the request behind each, and one mistake shown on two maps.
 - The README and the website give the short install command, `pip install tellgis`.
 
 ## [2.1.0] - 2026-12-26
