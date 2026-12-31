@@ -226,8 +226,8 @@ def test_figures_quoted_in_the_readme_match_the_site():
     values = json.loads(re.search(r"const VALUES = (.*);", (ROOT / "site" / "spot.js").read_text(encoding="utf-8"),
                                   re.S).group(1))
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert f"Map A has {values['landcover']['ha_wrong']} ha" in text
-    assert f"The real figure is {values['landcover']['ha_right']} ha" in text
+    assert f"<b>{values['landcover']['ha_wrong']} ha of towns</b>" in text
+    assert f"<b>{values['landcover']['ha_right']} ha of towns</b>" in text
     assert f"[{len(RULES)} mistakes it knows]" in text
 
 
