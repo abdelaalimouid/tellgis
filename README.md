@@ -160,7 +160,7 @@ A check starts as a real case: a map that looked fine and wasn't.
 - **You want to write a check?** [CONTRIBUTING.md](CONTRIBUTING.md) shows how a case becomes one, and [docs/TESTING.md](docs/TESTING.md) how everything is tested.
 - **You want to know what comes next?** Read the [roadmap](ROADMAP.md).
 
-<a href="https://github.com/abdelaalimouid/tellgis/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdelaalimouid/tellgis/stars/stars-dark.svg"><img src="https://raw.githubusercontent.com/abdelaalimouid/tellgis/stars/stars-light.svg" alt="Stars on tellgis over time" width="100%"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdelaalimouid/tellgis/stars/stars-dark.svg"><img src="https://raw.githubusercontent.com/abdelaalimouid/tellgis/stars/stars-light.svg" alt="Stars on tellgis over time" width="100%"></picture>
 
 ## Cite
 
