@@ -14,7 +14,7 @@ const ASKS = [
   "where": "Forests and park limits from OpenStreetMap",
   "legend": [
    [
-    "#1f8a4c",
+    "#1f7a45",
     "Forest in the park"
    ]
   ]

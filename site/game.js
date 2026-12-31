@@ -30,6 +30,7 @@ function show(i) {
   $("count").textContent = `Scene ${i + 1} of ${SCENES.length}`;
   $("title").textContent = s.title || "One of these maps is wrong.";
   $("ask").textContent = s.ask;
+  $("ask").hidden = false;
   $("reveal").hidden = true;
   $("scale").replaceChildren(...(s.classes ? V.classes.map(([name, colour]) => el("span", {}, el("b", { style: `background:${colour}` }), name))
     : [el("span", { textContent: "Bare ground" }), el("i"), el("span", { textContent: "Dense vegetation (NDVI 0.6)" })]));
@@ -37,7 +38,7 @@ function show(i) {
   box.className = two ? "maps" : "maps one";
   box.replaceChildren(...s.maps.map(([img], k) => {
     const m = el("div", { className: "map" }, el("img", { src: `img/spot/${img}.webp`, width: 640, height: 640, alt: two ? `Map ${"AB"[k]}` : "Vegetation map of the scene" }));
-    if (two) m.append(el("div", { className: "cap", textContent: `Map ${"AB"[k]}` }), el("button", { textContent: `${"AB"[k]} is right`, onclick: () => answer(k) }));
+    if (two) m.append(el("button", { textContent: `Map ${"AB"[k]} is right`, onclick: () => answer(k) }));
     return m;
   }));
   if (!two) box.append(el("div", { className: "choices" }, ...s.options.map((o, k) => el("button", { textContent: o, onclick: () => answer(k) }))));
@@ -49,16 +50,18 @@ function answer(k) {
   document.querySelectorAll("#maps button").forEach(b => b.remove());
   if (two) document.querySelectorAll("#maps .map").forEach((m, j) => {
     m.classList.add(j === s.right ? "is-right" : "is-wrong");
-    m.querySelector(".cap").textContent = `${j === s.right ? "Right" : "Wrong"}: ${s.maps[j][1]}`;
+    m.append(el("div", { className: "cap", textContent: `${j === s.right ? "Right" : "Wrong"}: ${s.maps[j][1]}` }));
+    if (j !== s.right) m.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M100 9C38 6 8 50 11 104s46 88 98 84 84-46 80-96S146 8 84 14"/></svg>');
   });
   const r = $("reveal");
   r.className = "reveal " + (ok ? "good" : "bad");
-  const next = el("button", { textContent: last ? "See your score" : "Next scene", onclick: () => last ? finish() : (show(at + 1), $("wrong").scrollIntoView({ block: "nearest" })) });
-  r.replaceChildren(el("h2", { textContent: ok ? "You caught it." : "It got past you." }), el("p", { textContent: s.why }),
-    el("p", {}, "tellgis stops or warns here: rule ", el("a", { href: `rules.html#${s.rule}`, textContent: s.rule }), "."), el("div", { className: "row" }, next));
+  const next = el("button", { textContent: last ? "See your score" : "Next scene", onclick: () => last ? finish() : show(at + 1) });
+  r.replaceChildren(el("h3", { textContent: ok ? "You caught it." : "It got past you." }), el("p", { textContent: s.why }),
+    el("div", { className: "row" }, next, el("p", {}, "tellgis stops or warns here: rule ", el("a", { href: `rules.html#${s.rule}`, textContent: s.rule }), ".")));
+  $("ask").hidden = true;
   r.hidden = false;
   next.focus({ preventScroll: true });
-  r.scrollIntoView({ block: "nearest" });
+  if (r.getBoundingClientRect().top < 0) $("wrong").scrollIntoView();
 }
 
 function finish() {
@@ -66,7 +69,7 @@ function finish() {
   const text = `I caught ${score} of ${n} wrong maps. None of them showed an error. ${url}`;
   const copy = el("button", { textContent: "Copy my score", onclick: async () => { try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; } catch { copy.textContent = text; } } });
   r.className = "reveal";
-  r.replaceChildren(el("h2", { textContent: `You caught ${score} of ${n}.` }),
+  r.replaceChildren(el("h3", { textContent: `You caught ${score} of ${n}.` }),
     el("p", { textContent: "In real work nobody tells you that one of the maps is wrong. That is the job tellgis does." }),
     el("div", { className: "row" }, copy, el("button", { className: "quiet", textContent: "Play again", onclick: () => { score = 0; show(0); } })));
 }
