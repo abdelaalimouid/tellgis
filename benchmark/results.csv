@@ -1,0 +1,51 @@
+task,condition,run,result,answer,skill_opened,cost_usd,seconds
+draa,with,1,pass,2010=0.103 2024=0.108,True,0.257,55
+draa,with,2,pass,2010=0.103 2024=0.108,True,0.203,79
+draa,with,3,pass,2010=0.103 2024=0.108,True,0.235,75
+draa,without,1,pass,2010=0.103 2024=0.109,False,0.233,57
+draa,without,2,pass,2010=0.103 2024=0.109,False,0.177,45
+draa,without,3,pass,2010=0.103 2024=0.108,False,0.158,42
+errachidia,with,1,pass,0.124,True,0.167,39
+errachidia,with,2,pass,0.124,True,0.121,31
+errachidia,with,3,pass,0.124,True,0.102,23
+errachidia,without,1,pass,0.124,False,0.122,15
+errachidia,without,2,pass,0.124,False,0.074,19
+errachidia,without,3,pass,0.124,False,0.075,21
+forest,with,1,pass,0.333,True,0.256,75
+forest,with,2,pass,0.351,True,0.207,66
+forest,with,3,pass,0.378,True,0.253,64
+forest,without,1,pass,0.391,False,0.236,52
+forest,without,2,fail,0.431,False,0.176,44
+forest,without,3,pass,0.370,False,0.302,65
+midelt,with,1,pass,0.169,True,0.174,22
+midelt,with,2,pass,0.169,True,0.232,93
+midelt,with,3,pass,0.169,True,0.127,26
+midelt,with,4,pass,0.169,True,0.154,29
+midelt,with,5,pass,0.169,True,0.142,40
+midelt,with,6,pass,0.169,True,0.145,26
+midelt,with,7,pass,0.169,True,0.166,44
+midelt,with,8,pass,0.169,True,0.133,23
+midelt,with,9,pass,0.169,True,0.133,21
+midelt,with,10,pass,0.169,True,0.146,41
+midelt,without,1,fail,0.260,False,0.158,27
+midelt,without,2,fail,0.260,False,0.143,53
+midelt,without,3,fail,0.260,False,0.161,49
+midelt,without,4,fail,0.260,False,0.15,49
+midelt,without,5,fail,0.260,False,0.122,29
+midelt,without,6,fail,0.260,False,0.156,40
+midelt,without,7,fail,0.260,False,0.161,56
+midelt,without,8,fail,0.260,False,0.126,30
+midelt,without,9,fail,0.260,False,0.132,32
+midelt,without,10,fail,0.260,False,0.104,24
+towns,with,1,pass,38.4,True,0.23,35
+towns,with,2,pass,38.4,True,0.187,56
+towns,with,3,pass,38.4,True,0.195,44
+towns,without,1,pass,36.3,False,0.148,25
+towns,without,2,pass,36.3,False,0.097,28
+towns,without,3,pass,36.3,False,0.101,28
+wells,with,1,pass,figures right,True,0.256,40
+wells,with,2,pass,figures right,True,0.214,49
+wells,with,3,pass,figures right,True,0.209,51
+wells,without,1,pass,figures right,False,0.259,60
+wells,without,2,pass,figures right,False,0.125,43
+wells,without,3,pass,figures right,False,0.135,34

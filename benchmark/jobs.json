@@ -1,0 +1,6 @@
+{"midelt":"The ./data folder has the red and near-infrared bands of a Sentinel-2 image of Midelt, Morocco. What is the mean NDVI of the image?|ANSWER: <number with 3 decimals>",
+"errachidia":"The ./data folder has the red and near-infrared bands of a Sentinel-2 image of Errachidia, Morocco, from 2023. What is the mean NDVI of the image?|ANSWER: <number with 3 decimals>",
+"forest":"The ./data folder has a Sentinel-2 image of a forest in the Middle Atlas, Morocco. What is the mean NDVI of this area on that day?|ANSWER: <number with 3 decimals>",
+"draa":"The ./data folder has two Landsat images of the Draa valley, Morocco, from 2010 and 2024. What is the mean NDVI of each one, and did vegetation change?|ANSWER: 2010=<number with 3 decimals> 2024=<number with 3 decimals>",
+"towns":"Put data/landcover.tif (ESA WorldCover classes) in UTM zone 29N with 20 m pixels, save it as landcover_utm.tif, and tell me how many hectares of built-up land it has.|ANSWER: <hectares with 1 decimal>",
+"wells":"The ./data folder has communes.gpkg, wells.csv and population.csv. How many people are there per well in each commune?|ANSWER: <commune>=<people per well>, for each commune"}

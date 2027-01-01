@@ -5,6 +5,7 @@ Run:
        --res 20 --bands B02 B03 B04 B08 B11 B12 --out data/sentinel2 [--scl] [--collection sentinel-2-c1-l2a]
 --ids         ids of the tiles from one pass (given by s2_search.py, with the same --collection)
 --extent      in the --epsg CRS, in metres; keep multiples of --res for a clean grid
+--bands       codes (B02 B8A) or the catalogue's names (blue nir08); files are always named by code
 --collection  sentinel-2-c1-l2a (default) or the mirror sentinel-2-l2a (only if the default host is unreachable)
 Reflectance = value x scale + offset, clamped to [0, 1]; nodata = -9999. The scale and offset come from the
 catalogue, except when the item says the offset is already applied to the values (the sentinel-2-l2a mirror):
@@ -28,6 +29,15 @@ KEYS = {"B01": "coastal", "B02": "blue", "B03": "green", "B04": "red", "B05": "r
 CO = ["COMPRESS=DEFLATE", "PREDICTOR=3", "TILED=YES"]
 NODATA = -9999.0
 LOW_VISIBLE = 0.03   # over land, median visible reflectance is rarely lower
+
+
+def band_code(name):
+    """Band code for a code or a catalogue name, in any case: B02, b02 and blue all give B02."""
+    codes = {c.lower(): c for c in KEYS} | {k: c for c, k in KEYS.items()}
+    if name.lower() not in codes:
+        raise argparse.ArgumentTypeError(
+            f"unknown band {name!r}. Choose from " + ", ".join(f"{c} ({k})" for c, k in KEYS.items()))
+    return codes[name.lower()]
 
 
 def offset_already_applied(items):
@@ -72,7 +82,7 @@ def main(argv=None):
     ap.add_argument("--extent", nargs=4, type=float, required=True)
     ap.add_argument("--epsg", type=int, required=True)
     ap.add_argument("--res", type=float, default=20)
-    ap.add_argument("--bands", nargs="+", default=["B02", "B03", "B04", "B08", "B11", "B12"])
+    ap.add_argument("--bands", nargs="+", type=band_code, default=["B02", "B03", "B04", "B08", "B11", "B12"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--scl", action="store_true", help="also download the scene classification (clouds, snow...)")
     ap.add_argument("--collection", default=COLLECTIONS[0], choices=COLLECTIONS)

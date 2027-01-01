@@ -1,0 +1,50 @@
+{
+ "midelt": {
+  "right": 0.1685011338443829,
+  "offset_twice": 0.25962646606342427
+ },
+ "errachidia": {
+  "right": 0.12392161275367014,
+  "offset_ignored": 0.09074904226542428
+ },
+ "forest": {
+  "clouds_in": 0.26069886297148387,
+  "offset_ignored_too": 0.17277748779855598
+ },
+ "draa": {
+  "right_2010": 0.10321862965170042,
+  "right_2024": 0.10844710185742748,
+  "no_cloud_mask": [
+   0.10321862965170042,
+   0.10844710185742748
+  ],
+  "stripes_as_zero": 0.06439455650252508,
+  "striped_share": 0.3761343594676928,
+  "l8_with_l7_bands": 0.1730366498670619
+ },
+ "towns": {
+  "right": 38.4,
+  "bilinear_exact": 106.7,
+  "bilinear_snapped": 1052.3
+ },
+ "wells": {
+  "counts": {
+   "Ait Ali": 9,
+   "Bni Omar": 4,
+   "Douar Kbir": 7,
+   "El Ksar": 12,
+   "Oulad Said": 3,
+   "Tizi": 5
+  },
+  "outside": 1,
+  "total": 41,
+  "people_per_well": {
+   "Ait Ali": 2056,
+   "Bni Omar": 1800,
+   "Douar Kbir": 1614,
+   "El Ksar": 1992,
+   "Oulad Said": 1700,
+   "Tizi": 1960
+  }
+ }
+}

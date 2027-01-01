@@ -51,6 +51,18 @@ def test_low_visible_reflectance_is_flagged():
     assert dl.low_visible_bands({"B02": 0.11, "B03": 0.13, "B04": 0.18}) == []
 
 
+def test_bands_can_be_given_by_code_or_by_name():
+    for code, name in dl.KEYS.items():
+        assert dl.band_code(code) == dl.band_code(code.lower()) == dl.band_code(name) == code
+
+
+def test_unknown_band_stops_with_the_list_of_bands(capsys):
+    with pytest.raises(SystemExit):
+        dl.main(["--ids", "x", "--extent", "0", "0", "1", "1", "--epsg", "32630", "--bands", "purple", "--out", "x"])
+    err = capsys.readouterr().err
+    assert "unknown band 'purple'" in err and "B02 (blue)" in err
+
+
 def test_other_collection():
     assert dl.other_collection("sentinel-2-c1-l2a") == "sentinel-2-l2a"
     assert dl.other_collection("sentinel-2-l2a") == "sentinel-2-c1-l2a"

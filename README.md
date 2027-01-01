@@ -12,6 +12,19 @@ An open source skill that lets AI agents do your QGIS work,<br>and checks the re
 
 <p align="center"><a href="https://abdelaalimouid.github.io/tellgis/">Website</a> &nbsp;&nbsp; <a href="#install">Install</a> &nbsp;&nbsp; <a href="#what-it-checks">What it checks</a> &nbsp;&nbsp; <a href="https://github.com/abdelaalimouid/tellgis/discussions">Ask a question</a> &nbsp;&nbsp; <a href="CONTRIBUTING.md">Contribute</a></p>
 
+## Claude got this image wrong 10 times out of 10
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="site/img/spot/midelt_wrong.webp" alt="Vegetation map around Midelt, too green" width="100%"><br><b>NDVI 0.260</b><br>Claude Sonnet 5.6 alone: 10 runs out of 10.</td>
+<td width="50%" valign="top"><img src="site/img/spot/midelt_right.webp" alt="The same vegetation map with the right values" width="100%"><br><b>NDVI 0.169</b><br>The same model with tellgis: 10 runs out of 10.</td>
+</tr>
+</table>
+
+Same satellite image, same question: the mean vegetation index (NDVI). The archive had already subtracted a correction from the pixels, but its metadata still asks for it. Each time, Claude saw the conflict and mentioned 0.169 as the alternative, then subtracted again and answered 54 % too high. In the original archive every pixel is exactly 1,000 higher, so the correction had been made.
+
+Across six small jobs, three runs each, Claude alone was right 14 times out of 18, and 18 out of 18 with tellgis. Three of its four misses were this image. It got four of the jobs right every time without help, including the false towns below. This is one model and a small test, other models may do better, and four of the six jobs use tellgis's own demo images. [How it was measured](benchmark/README.md)
+
 ## One of these maps shows towns that don't exist
 
 <table>
@@ -27,6 +40,10 @@ tellgis stops the job when this happens. It knows [40 mistakes like this one](do
 
 ## You ask, you get the map
 
+![A request for a vegetation map around Azrou, the steps the agent took, then the finished map with the area of each class](docs/demo.gif)
+
+A real run, sped up: one sentence in, the map and its QGIS project out, 134 seconds later. Six more requests, on real data from the Middle Atlas in Morocco:
+
 <table>
 <tr>
 <td width="33%" valign="top"><img src="docs/readme/forest.webp" alt="Map made from the request: How much of the Ifrane park is forest?" width="100%"><br><b>How much of the Ifrane park is forest?</b><br>29,959 ha, 50 % of the park.</td>
@@ -39,8 +56,6 @@ tellgis stops the job when this happens. It knows [40 mistakes like this one](do
 <td width="33%" valign="top"><img src="docs/readme/near.webp" alt="Map made from the request: Show everything within 500 m of a stream." width="100%"><br><b>Show everything within 500 m of a stream.</b><br>78,840 ha lie within 500 m of a stream.</td>
 </tr>
 </table>
-
-Six real requests, on real data from the Middle Atlas in Morocco.
 
 ## Install
 
@@ -124,8 +139,6 @@ Each job ends with a check for the mistake people usually make there. If the res
 Any other QGIS tool works too, with the general checks. The [40 mistakes it knows](docs/RULES.md) each say what happens, what it does to a map, and how to fix it.
 
 ## How it works
-
-![Demo: a plain request for a vegetation map around Azrou, then the plan, the image, the classes and their areas, the checks and the finished map](docs/demo.gif)
 
 1. **It plans, then waits.** You approve the steps before a long job runs.
 2. **It uses QGIS's own tools.** Each step is a numbered script with the menu path beside it, so you can redo it by hand or on another area.
