@@ -2,6 +2,7 @@
 worked out independently. The second half feeds each job the mistake it is meant to catch."""
 import os
 import re
+import shutil
 
 import numpy as np
 import pytest
@@ -404,9 +405,21 @@ def test_points_outside_every_zone_are_reported(job):
 
 def test_averaged_classes_stop(job):
     make_raster("data/landcover.tif", np.random.default_rng(2).choice([1, 3, 7], (60, 60)).astype("uint8"), epsg=32629)
-    job("reproject", PIXEL=20, METHOD="bilinear")
-    with pytest.raises(job.check.WrongResult, match="GIS401"):
-        job.check.same_classes("data/landcover.tif", "data/landcover_utm.tif")
+    stops(job, "GIS401", "reproject", PIXEL=20, METHOD="bilinear")          # by itself, with the block as printed
+
+
+def test_the_false_towns_of_the_readme_stop(job):
+    shutil.copy(ROOT / "tools" / "data" / "landcover_massira.tif", "data/landcover.tif")
+    stops(job, "GIS401", "reproject", CRS="EPSG:32629", PIXEL=20, METHOD="bilinear")
+
+
+@pytest.mark.parametrize("kind", ["int16", "float32"])
+def test_averaged_elevations_pass(job, kind):
+    """Few distinct whole numbers too, in a flat area: averaging them is right, and must not stop."""
+    r, c = np.mgrid[0:60, 0:60]
+    make_raster("data/landcover.tif", (100 + (r + c) // 8 + (0 if kind == "int16" else .25)).astype(kind), epsg=32629)
+    job("reproject", PIXEL=20, METHOD="bilinear", EMPTY=-9999)
+    assert job.codes() == []
 
 
 def test_basin_cut_by_the_edge_is_reported(job):

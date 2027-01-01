@@ -7,10 +7,15 @@ All notable changes to this project are listed here. Versions follow [semantic v
 ### Added
 - A [security page](SECURITY.md): how to report a problem, and what tellgis does on your computer.
 
+### Fixed
+- Reprojecting a class raster with averaging now stops by itself (GIS401). The recipe ran that check only when the right method was chosen, so the false towns shown in the README could get through. Elevations and other measurements are not affected.
+
 ### Changed
 - A new README: the logo, six real maps with the request behind each, and one mistake shown on two maps.
 - A new website, drawn like an old sea chart: the Ifrane park is an island, and its map changes with the question you pick.
 - The README and the website give the short install command, `pip install tellgis`.
+- The install command adds tellgis for every project (`-g`), and the README starts with a request that needs no files.
+- The README says how the false towns appear: the class numbers are averaged, then coloured by class.
 
 ## [2.1.0] - 2026-12-26
 

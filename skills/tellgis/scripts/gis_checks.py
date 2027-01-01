@@ -191,6 +191,12 @@ def _values(raster, limit=4_000_000):
     return np.unique(a if nd is None else a[a != nd])
 
 
+def holds_classes(raster):
+    """Whole numbers with few distinct values are classes (land cover, soil types), not measurements."""
+    v = _values(raster)
+    return 0 < len(v) <= 60 and bool((v == v.round()).all())
+
+
 def same_classes(before, after):
     """A class raster keeps its classes: averaging 1 (water) and 3 (forest) must not create 2 (town)."""
     a, b = _values(before), _values(after)

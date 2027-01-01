@@ -25,6 +25,7 @@ These are all the checks. A layer is a path or a loaded layer; you do not need t
 | `check.areas_add_up(parts, whole)` | the parts add up to the whole (layers, or areas in m²) |
 | `check.all_counted(counts, field, points)` | every point fell in exactly one zone |
 | `check.zones_covered(layer, count_field)` | each zone holds enough pixels |
+| `check.holds_classes(raster)` | classes are told apart from measurements (True or False) |
 | `check.same_classes(before, after)` | no class was invented by resampling |
 | `check.not_a_raw_count(layer, field, expression)` | zones are not shaded by a raw total |
 | `check.colours(layer)` | the classes can be told apart |
@@ -236,11 +237,11 @@ OUT = "data/landcover_utm.tif"
 
 processing.run("gdal:warpreproject", {"INPUT": RASTER, "TARGET_CRS": CRS, "TARGET_RESOLUTION": PIXEL,
                "RESAMPLING": {"near": 0, "bilinear": 1}[METHOD], "NODATA": EMPTY, "OUTPUT": OUT})
-if METHOD == "near":
+if METHOD == "near" or check.holds_classes(RASTER):    # averaged classes stop here
     check.same_classes(RASTER, OUT)
 ```
 
-When unsure whether a raster holds classes: whole numbers with few distinct values are classes.
+When unsure whether a raster holds classes, `check.holds_classes(raster)` tells you: whole numbers with few distinct values are classes.
 
 ## 11. Zones coloured by a value
 
