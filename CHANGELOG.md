@@ -4,22 +4,24 @@ All notable changes to this project are listed here. Versions follow [semantic v
 
 ## [Unreleased]
 
+## [2.2.0] - 2027-01-01
+
+A class raster that gets averaged now stops by itself, and a benchmark shows what tellgis changes. The satellite checker (`pip install tellgis`) has the same 40 rules and gives the same results as in 2.1.0.
+
 ### Added
-- A [security page](SECURITY.md): how to report a problem, and what tellgis does on your computer.
 - A [benchmark](benchmark/README.md): six jobs given to Claude with and without tellgis, with every answer and the scripts to run it again.
 - The Sentinel-2 download script accepts band names as well as codes: `--bands blue nir` is the same as `--bands B02 B08`.
+- `check.holds_classes(raster)` tells classes (land cover, soil types) from measurements.
+- A [security page](SECURITY.md): how to report a problem, and what tellgis does on your computer.
 
 ### Fixed
 - Reprojecting a class raster with averaging now stops by itself (GIS401). The recipe ran that check only when the right method was chosen, so the false towns shown in the README could get through. Elevations and other measurements are not affected.
 - An unknown band name stops the Sentinel-2 download with the list of bands. It ended in a Python error before.
 
 ### Changed
-- A new README: the logo, six real maps with the request behind each, and one mistake shown on two maps.
+- A new README. It opens with the image that Claude alone got wrong 10 times out of 10, explains how the false towns appear, and shows six real maps and an animation of a real run.
 - A new website, drawn like an old sea chart: the Ifrane park is an island, and its map changes with the question you pick.
-- The README and the website give the short install command, `pip install tellgis`.
-- The install command adds tellgis for every project (`-g`), and the README starts with a request that needs no files.
-- The README opens with the image that Claude alone got wrong 10 times out of 10, and its animation shows a real run.
-- The README says how the false towns appear: the class numbers are averaged, then coloured by class.
+- The install command adds tellgis for every project (`-g`), and the first request to try needs no files.
 
 ## [2.1.0] - 2026-12-26
 

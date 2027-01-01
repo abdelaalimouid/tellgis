@@ -192,6 +192,6 @@ A check starts as a real case: a map that looked fine and wasn't.
 
 ## Cite
 
-> Mouid, A. (2026). *tellgis: QGIS work by asking, with checked results* (version 2.1.0) [software]. https://github.com/abdelaalimouid/tellgis
+> Mouid, A. (2027). *tellgis: QGIS work by asking, with checked results* (version 2.2.0) [software]. https://github.com/abdelaalimouid/tellgis
 
 Made by Abdelaali Mouid, Master 2 Data & AI, INPT, Rabat. MIT licence. An independent project, not affiliated with QGIS.org. Contains modified Copernicus Sentinel data (2021 to 2026), ESA WorldCover 2021 (CC BY 4.0) and Landsat imagery courtesy of the U.S. Geological Survey.
