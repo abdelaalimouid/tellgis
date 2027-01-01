@@ -12,6 +12,19 @@ An open source skill that lets AI agents do your QGIS work,<br>and checks the re
 
 <p align="center"><a href="https://abdelaalimouid.github.io/tellgis/">Website</a> &nbsp;&nbsp; <a href="#install">Install</a> &nbsp;&nbsp; <a href="#what-it-checks">What it checks</a> &nbsp;&nbsp; <a href="https://github.com/abdelaalimouid/tellgis/discussions">Ask a question</a> &nbsp;&nbsp; <a href="CONTRIBUTING.md">Contribute</a></p>
 
+## One of these maps shows towns that don't exist
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/towns_wrong.webp" alt="Land cover map speckled with red built-up land" width="100%"><br><b>284 ha of towns</b> (in red)<br>The class numbers were averaged. QGIS gives no warning.</td>
+<td width="50%" valign="top"><img src="docs/readme/towns_right.webp" alt="The same land cover map with almost no built-up land" width="100%"><br><b>4 ha of towns</b><br>The same data, with the classes kept as they are.</td>
+</tr>
+</table>
+
+Land cover is stored as numbers: crops are 40, bare ground is 60, and towns are 50. Put this map in another coordinate system with averaging, and the edge between a field and bare ground comes out near 50. Colour it by class and towns appear where nothing was built.
+
+tellgis stops the job when this happens. It knows [40 mistakes like this one](docs/RULES.md). **[Can you spot four more?](https://abdelaalimouid.github.io/tellgis/#wrong)**
+
 ## You ask, you get the map
 
 <table>
@@ -29,28 +42,30 @@ An open source skill that lets AI agents do your QGIS work,<br>and checks the re
 
 Six real requests, on real data from the Middle Atlas in Morocco.
 
-## It also finds what you can't see
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/readme/towns_wrong.webp" alt="Land cover map speckled with red built-up land" width="100%"><br><b>284 ha of towns</b> (in red)<br>One wrong setting. QGIS gives no warning.</td>
-<td width="50%" valign="top"><img src="docs/readme/towns_right.webp" alt="The same land cover map with almost no built-up land" width="100%"><br><b>4 ha of towns</b><br>The same data, with the right setting.</td>
-</tr>
-</table>
-
-The only difference is one choice, made when the data was put in another coordinate system. tellgis knows [40 mistakes like this one](docs/RULES.md). **[Can you spot four more?](https://abdelaalimouid.github.io/tellgis/#wrong)**
-
 ## Install
 
 You need QGIS 3 or 4, and an AI agent that can run commands on your computer, such as Claude Code or Codex. A chat in the browser can't do it.
 
 ```bash
-npx skills add abdelaalimouid/tellgis
+npx skills add abdelaalimouid/tellgis -g
 ```
 
-Then open your project folder and ask for something:
+`-g` adds it for every project. Without it, the installer may add it only to the folder you are in.
+
+Then open a folder with your agent and ask. This one needs no data of your own:
+
+> Map the vegetation in a 10 km square around Azrou, Morocco, from a clear Sentinel-2 image of last spring. Five classes, and the area of each.
+
+With your own files:
 
 > Put wells.csv on a map with the communes, and tell me how many wells each one has.
+
+<details>
+<summary>The installer says "Med Risk". Why?</summary>
+
+The installer shows three automatic security checks. Snyk gives a medium label for [two reasons](https://skills.sh/abdelaalimouid/tellgis/tellgis/security/snyk): tellgis can read OpenStreetMap data, which anyone can edit, and it can write a rules file (`CLAUDE.md` or `AGENTS.md`) in your project, once you approve it. What it does on your computer is listed in [SECURITY.md](SECURITY.md).
+
+</details>
 
 <details>
 <summary>As a Claude Code plugin, or by hand</summary>
@@ -119,7 +134,7 @@ Any other QGIS tool works too, with the general checks. The [40 mistakes it know
 
 Drawing features by hand, knowing the ground and deciding what a map means stay with you. A clean report means none of the known mistakes was found, not that the map is right.
 
-It finds and downloads Sentinel-2 images from an open catalogue, with no account. The [guide](docs/qgis-agent-guide.pdf) explains the method in ten pages (written under the earlier name, so its install commands are out of date).
+It finds and downloads Sentinel-2 images from an open catalogue, with no account.
 
 <details>
 <summary>Network access, for sandboxes and firewalls</summary>
