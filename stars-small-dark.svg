@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250" role="img" aria-label="77 stars since November 2026." data-stars="77" data-day="2027-01-02">
+  <line x1="30" x2="348" y1="216.0" y2="216.0" stroke="#30363d"/>
+  <text x="22.0" y="220.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1" text-anchor="end">0</text>
+  <line x1="30" x2="348" y1="179.0" y2="179.0" stroke="#30363d"/>
+  <text x="22.0" y="183.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1" text-anchor="end">20</text>
+  <line x1="30" x2="348" y1="141.9" y2="141.9" stroke="#30363d"/>
+  <text x="22.0" y="145.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1" text-anchor="end">40</text>
+  <line x1="30" x2="348" y1="104.9" y2="104.9" stroke="#30363d"/>
+  <text x="22.0" y="108.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1" text-anchor="end">60</text>
+  <line x1="30" x2="348" y1="67.9" y2="67.9" stroke="#30363d"/>
+  <text x="22.0" y="71.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1" text-anchor="end">80</text>
+  <text x="168.5" y="238.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1" text-anchor="middle">1 Dec</text>
+  <text x="339.8" y="238.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1" text-anchor="middle">1 Jan 2027</text>
+  <line x1="187.4" x2="187.4" y1="54" y2="216.0" stroke="#9198a1" stroke-opacity=".55"/>
+  <text x="193.4" y="60.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1" >1.3</text>
+  <line x1="301.2" x2="301.2" y1="54" y2="216.0" stroke="#9198a1" stroke-opacity=".55"/>
+  <text x="295.2" y="60.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1" text-anchor="end">2.0</text>
+  <path d="M30.0 216.0H49.6V212.3H82.8V208.6H165.7V203.0H171.2V191.9H176.7V154.9H182.3V143.8H187.8V138.2H209.9V132.7H215.4V130.8H226.5V129.0H232.0V127.1H248.6V123.4H259.7V117.9H265.2V116.0H292.8V110.4H298.3V91.9H303.9V82.7H309.4V77.1H320.5V75.3H337.0V73.4H348.0V216.0Z" fill="#1aa58f" fill-opacity=".1"/>
+  <path d="M30.0 216.0H49.6V212.3H82.8V208.6H165.7V203.0H171.2V191.9H176.7V154.9H182.3V143.8H187.8V138.2H209.9V132.7H215.4V130.8H226.5V129.0H232.0V127.1H248.6V123.4H259.7V117.9H265.2V116.0H292.8V110.4H298.3V91.9H303.9V82.7H309.4V77.1H320.5V75.3H337.0V73.4H348.0" fill="none" stroke="#1aa58f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="348.0" cy="73.4" r="5" fill="#1aa58f" stroke="#0d1117" stroke-width="2"/>
+  <text x="360.0" y="80.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#f0f6fc" font-weight="600">77</text>
+  <text x="0.0" y="20.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#f0f6fc" font-weight="600">77 stars since November 2026</text>
+</svg>
